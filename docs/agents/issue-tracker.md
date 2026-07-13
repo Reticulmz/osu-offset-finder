@@ -9,7 +9,9 @@ External pull requests are not a triage surface.
 - Tickets are native sub-issues of the map.
 - Create tickets with `gh issue create --parent <map>`.
 - Add dependencies with `gh issue edit <blocked> --add-blocked-by <blocker>`.
-- Claim a ticket with `gh issue edit <ticket> --add-assignee @me`.
+- Claim a ticket with `gh issue edit <ticket> --add-assignee @me`, then re-read
+  its assignees and continue only when the current user is the sole assignee.
+  Assignment is not an atomic lock.
 - Use the labels `wayfinder:research`, `wayfinder:prototype`,
   `wayfinder:grilling`, and `wayfinder:task`.
 - Query `parent`, `blockedBy`, and `assignees` through structured JSON.
